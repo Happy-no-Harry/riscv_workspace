@@ -1,0 +1,409 @@
+{
+  "atax_func_500k": {
+    "anchor_first_seen": 112057958,
+    "anchor_pc": "0x10280",
+    "argv": [],
+    "binary": "trackmaker_atax",
+    "missing_pcs": [],
+    "name": "PolyBench/atax",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x10280": 112057958,
+      "0x10284": 112057959
+    },
+    "target_pcs": [
+      "0x10280",
+      "0x10284"
+    ],
+    "trace": "atax_func_500k",
+    "trace_end_instruction": 112557957,
+    "trace_first_ip": "0x10280",
+    "trace_length": 500000,
+    "trace_start_instruction": 112057958,
+    "trace_start_skip": 112057957,
+    "x86_reference_skip": 60241123
+  },
+  "bc_g12_brandes_500k": {
+    "anchor_first_seen": 50291865,
+    "anchor_pc": "0x1252c",
+    "argv": [
+      "-g",
+      "12",
+      "-n",
+      "1"
+    ],
+    "binary": "bc",
+    "missing_pcs": [],
+    "name": "GAPBS/bc",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x1252c": 50291865,
+      "0x12538": 50291868,
+      "0x1257c": 50291893
+    },
+    "target_pcs": [
+      "0x1252c",
+      "0x12538",
+      "0x1257c"
+    ],
+    "trace": "bc_g12_brandes_500k",
+    "trace_end_instruction": 50791864,
+    "trace_first_ip": "0x1252c",
+    "trace_length": 500000,
+    "trace_start_instruction": 50291865,
+    "trace_start_skip": 50291864,
+    "x86_reference_skip": 49024492
+  },
+  "bfs_bustep_500k": {
+    "anchor_first_seen": 11097498,
+    "anchor_pc": "0x1279c",
+    "argv": [
+      "-g",
+      "10",
+      "-n",
+      "1"
+    ],
+    "binary": "bfs",
+    "missing_pcs": [],
+    "name": "GAPBS/bfs",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x1279c": 11097498,
+      "0x127a8": 11097501,
+      "0x127b8": 11097505,
+      "0x127bc": 11097506,
+      "0x127c4": 11097508,
+      "0x127d0": 11097510,
+      "0x127e4": 11097515,
+      "0x12800": 11097522
+    },
+    "target_pcs": [
+      "0x1279c",
+      "0x127a8",
+      "0x127b8",
+      "0x127bc",
+      "0x127c4",
+      "0x127d0",
+      "0x127e4",
+      "0x12800"
+    ],
+    "trace": "bfs_bustep_500k",
+    "trace_end_instruction": 11597497,
+    "trace_first_ip": "0x1279c",
+    "trace_length": 500000,
+    "trace_start_instruction": 11097498,
+    "trace_start_skip": 11097497,
+    "x86_reference_skip": 14232772
+  },
+  "bicg_func_500k": {
+    "anchor_first_seen": 112070604,
+    "anchor_pc": "0x102a0",
+    "argv": [],
+    "binary": "trackmaker_bicg",
+    "missing_pcs": [],
+    "name": "PolyBench/bicg",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x102a0": 112070604,
+      "0x102a4": 112070605,
+      "0x102a8": 112070606,
+      "0x102c0": 112070612,
+      "0x102c4": 112070613,
+      "0x102c8": 112070614
+    },
+    "target_pcs": [
+      "0x102a0",
+      "0x102a4",
+      "0x102a8",
+      "0x102c0",
+      "0x102c4",
+      "0x102c8"
+    ],
+    "trace": "bicg_func_500k",
+    "trace_end_instruction": 112570603,
+    "trace_first_ip": "0x102a0",
+    "trace_length": 500000,
+    "trace_start_instruction": 112070604,
+    "trace_start_skip": 112070603,
+    "x86_reference_skip": 60249158
+  },
+  "cc_g12_afforest_500k": {
+    "anchor_first_seen": 50278042,
+    "anchor_pc": "0x10900",
+    "argv": [
+      "-g",
+      "12",
+      "-n",
+      "1"
+    ],
+    "binary": "cc",
+    "missing_pcs": [],
+    "name": "GAPBS/cc",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x10900": 50278042,
+      "0x10904": 50278043,
+      "0x10924": 50278051,
+      "0x10928": 50278052,
+      "0x10934": 50278055,
+      "0x10978": 50278062,
+      "0x10998": 50386002,
+      "0x109a4": 50386005
+    },
+    "target_pcs": [
+      "0x10900",
+      "0x10904",
+      "0x10924",
+      "0x10928",
+      "0x10934",
+      "0x10978",
+      "0x10998",
+      "0x109a4"
+    ],
+    "trace": "cc_g12_afforest_500k",
+    "trace_end_instruction": 50778041,
+    "trace_first_ip": "0x10900",
+    "trace_length": 500000,
+    "trace_start_instruction": 50278042,
+    "trace_start_skip": 50278041,
+    "x86_reference_skip": 49021493
+  },
+  "load_chase_sum_500k": {
+    "anchor_first_seen": 6555648,
+    "anchor_pc": "0x10270",
+    "argv": [],
+    "binary": "trackmaker_load_chase_sum",
+    "missing_pcs": [],
+    "name": "load_chase_sum",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x10270": 6555648,
+      "0x10278": 6555650
+    },
+    "target_pcs": [
+      "0x10270",
+      "0x10278"
+    ],
+    "trace": "load_chase_sum_500k",
+    "trace_end_instruction": 7055647,
+    "trace_first_ip": "0x10270",
+    "trace_length": 500000,
+    "trace_start_instruction": 6555648,
+    "trace_start_skip": 6555647,
+    "x86_reference_skip": 8294742
+  },
+  "load_gather_sum_500k": {
+    "anchor_first_seen": 5769228,
+    "anchor_pc": "0x101d8",
+    "argv": [],
+    "binary": "trackmaker_load_gather_sum",
+    "missing_pcs": [],
+    "name": "load_gather_sum",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x101d8": 5769228,
+      "0x101e8": 5769232
+    },
+    "target_pcs": [
+      "0x101d8",
+      "0x101e8"
+    ],
+    "trace": "load_gather_sum_500k",
+    "trace_end_instruction": 6269227,
+    "trace_first_ip": "0x101d8",
+    "trace_length": 500000,
+    "trace_start_instruction": 5769228,
+    "trace_start_skip": 5769227,
+    "x86_reference_skip": 7508327
+  },
+  "load_seq_sum_500k": {
+    "anchor_first_seen": 4196114,
+    "anchor_pc": "0x1018c",
+    "argv": [],
+    "binary": "trackmaker_load_seq_sum",
+    "missing_pcs": [],
+    "name": "load_seq_sum",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x1018c": 4196114
+    },
+    "target_pcs": [
+      "0x1018c"
+    ],
+    "trace": "load_seq_sum_500k",
+    "trace_end_instruction": 4696113,
+    "trace_first_ip": "0x1018c",
+    "trace_length": 500000,
+    "trace_start_instruction": 4196114,
+    "trace_start_skip": 4196113,
+    "x86_reference_skip": 5410925
+  },
+  "load_stride_sum_500k": {
+    "anchor_first_seen": 20973346,
+    "anchor_pc": "0x10194",
+    "argv": [],
+    "binary": "trackmaker_load_stride_sum",
+    "missing_pcs": [],
+    "name": "load_stride_sum",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x10194": 20973346
+    },
+    "target_pcs": [
+      "0x10194"
+    ],
+    "trace": "load_stride_sum_500k",
+    "trace_end_instruction": 21473345,
+    "trace_first_ip": "0x10194",
+    "trace_length": 500000,
+    "trace_start_instruction": 20973346,
+    "trace_start_skip": 20973345,
+    "x86_reference_skip": 25333831
+  },
+  "mvt_func_500k": {
+    "anchor_first_seen": 112092540,
+    "anchor_pc": "0x102a8",
+    "argv": [],
+    "binary": "trackmaker_mvt",
+    "missing_pcs": [],
+    "name": "PolyBench/mvt",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x102a8": 112092540,
+      "0x102ac": 112092541
+    },
+    "target_pcs": [
+      "0x102a8",
+      "0x102ac"
+    ],
+    "trace": "mvt_func_500k",
+    "trace_end_instruction": 112592539,
+    "trace_first_ip": "0x102a8",
+    "trace_length": 500000,
+    "trace_start_instruction": 112092540,
+    "trace_start_skip": 112092539,
+    "x86_reference_skip": 56287923
+  },
+  "pr_g10_precall_1m": {
+    "anchor_first_seen": 11097196,
+    "anchor_pc": "0x121c0",
+    "argv": [
+      "-g",
+      "10",
+      "-n",
+      "1"
+    ],
+    "binary": "pr",
+    "missing_pcs": [],
+    "name": "GAPBS/pr",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x121c0": 11097196,
+      "0x121c4": 11097197,
+      "0x121d0": 11097200,
+      "0x121e0": 11097204,
+      "0x121f4": 11097223
+    },
+    "target_pcs": [
+      "0x121c0",
+      "0x121c4",
+      "0x121d0",
+      "0x121e0",
+      "0x121f4"
+    ],
+    "trace": "pr_g10_precall_1m",
+    "trace_end_instruction": 12097195,
+    "trace_first_ip": "0x121c0",
+    "trace_length": 1000000,
+    "trace_start_instruction": 11097196,
+    "trace_start_skip": 11097195,
+    "x86_reference_skip": 14000000
+  },
+  "pr_spmv_g12_pull_500k": {
+    "anchor_first_seen": 50330329,
+    "anchor_pc": "0x121e0",
+    "argv": [
+      "-g",
+      "12",
+      "-n",
+      "1"
+    ],
+    "binary": "pr_spmv",
+    "missing_pcs": [],
+    "name": "GAPBS/pr_spmv",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x121e0": 50330329,
+      "0x121f0": 50330333,
+      "0x12204": 50330450
+    },
+    "target_pcs": [
+      "0x121e0",
+      "0x121f0",
+      "0x12204"
+    ],
+    "trace": "pr_spmv_g12_pull_500k",
+    "trace_end_instruction": 50830328,
+    "trace_first_ip": "0x121e0",
+    "trace_length": 500000,
+    "trace_start_instruction": 50330329,
+    "trace_start_skip": 50330328,
+    "x86_reference_skip": 49022725
+  },
+  "tc_g12_hybrid_500k": {
+    "anchor_first_seen": null,
+    "anchor_pc": null,
+    "argv": [
+      "-g",
+      "12",
+      "-n",
+      "1"
+    ],
+    "binary": "tc",
+    "fallback_reason": "no mapped 50-PC target; reference trace only",
+    "missing_pcs": [],
+    "name": "GAPBS/tc relabel/sort",
+    "static_missing_pcs": [],
+    "target_first_seen": {},
+    "target_pcs": [],
+    "trace": "tc_g12_hybrid_500k",
+    "trace_end_instruction": null,
+    "trace_length": 500000,
+    "trace_start_instruction": null,
+    "trace_start_skip": null,
+    "x86_reference_skip": 48999091
+  },
+  "tc_g12_triangle_500k": {
+    "anchor_first_seen": 51060707,
+    "anchor_pc": "0x1c940",
+    "argv": [
+      "-g",
+      "12",
+      "-n",
+      "1"
+    ],
+    "binary": "tc",
+    "missing_pcs": [],
+    "name": "GAPBS/tc triangle loop",
+    "static_missing_pcs": [],
+    "target_first_seen": {
+      "0x1c940": 51060707,
+      "0x1c954": 51060712,
+      "0x1ca04": 51061474,
+      "0x1ca18": 51061479
+    },
+    "target_pcs": [
+      "0x1c940",
+      "0x1c954",
+      "0x1ca04",
+      "0x1ca18"
+    ],
+    "trace": "tc_g12_triangle_500k",
+    "trace_end_instruction": 51560706,
+    "trace_first_ip": "0x1c940",
+    "trace_length": 500000,
+    "trace_start_instruction": 51060707,
+    "trace_start_skip": 51060706,
+    "x86_reference_skip": 55650338
+  }
+}

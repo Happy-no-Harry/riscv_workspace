@@ -1,0 +1,22 @@
+# Local Python/runtime noise.
+__pycache__/
+*.py[cod]
+
+# Downloaded or rebuilt local toolchains.
+downloads/
+tools_local/
+
+# Rebuildable plugin and experiment outputs.
+plugins/build/
+experiments/programs/
+experiments/traces/
+experiments/datasets/
+experiments/outs/
+experiments/probes/
+
+# Ad-hoc single-program runs from tools/trace_from_hot_pcs.py.
+runs/
+
+# Common editor and OS noise.
+.DS_Store
+*.swp

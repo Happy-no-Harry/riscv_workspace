@@ -1,0 +1,7 @@
+Generate Time:       0.14839
+Build Time:          0.01353
+Graph has 4096 nodes and 48386 undirected edges for degree: 11
+rv_champsim_trace: target_pc=0x121e0 first_seen=50330435
+rv_champsim_trace: target_pc=0x121f0 first_seen=50330439
+rv_champsim_trace: target_pc=0x12204 first_seen=50330556
+rv_champsim_trace: seen=50330556 emitted=0 targets=3/3

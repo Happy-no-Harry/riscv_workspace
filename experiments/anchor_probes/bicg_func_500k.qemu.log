@@ -1,0 +1,7 @@
+rv_champsim_trace: target_pc=0x102a0 first_seen=112070639
+rv_champsim_trace: target_pc=0x102a4 first_seen=112070640
+rv_champsim_trace: target_pc=0x102a8 first_seen=112070641
+rv_champsim_trace: target_pc=0x102c0 first_seen=112070647
+rv_champsim_trace: target_pc=0x102c4 first_seen=112070648
+rv_champsim_trace: target_pc=0x102c8 first_seen=112070649
+rv_champsim_trace: seen=112070649 emitted=0 targets=6/6
