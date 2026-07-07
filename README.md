@@ -98,6 +98,46 @@ make clean
 make -j"$(nproc)"
 ```
 
+## 布尔森林重训练
+
+训练输入由两部分组成：
+
+- `experiments/datasets/*.csv`：ChampSim 运行时用 `--trackmaker-dataset <csv>` 写出的动态 load 数据集。
+- `experiments/riscv_manual_semantics_47.md`：每个 trace/PC 的人工语义标签，训练脚本会把 PC 标签广播到该 PC 的所有动态样本。
+
+先生成或更新数据集：
+
+```bash
+cd /path/to/riscv_workspace
+python3 tools/run_riscv_classification.py
+```
+
+已有自己的 RISC-V ELF 和热点 PC 时，也可以用 `trace_from_hot_pcs.py` 生成单独数据集；输出默认在
+`runs/<name>/<name>.csv`。如果要纳入当前布尔森林训练，需要把 CSV 放到 `experiments/datasets/<trace>.csv`，
+并在 `experiments/riscv_manual_semantics_47.md` 的 Hot PC Semantics 表中补上同名 `trace`、
+对应 `PC` 和人工标签。
+
+重训练命令：
+
+```bash
+python3 boolean_forest/train_riscv_boolean_forest.py \
+  --data-dir experiments/datasets \
+  --manual-md experiments/riscv_manual_semantics_47.md \
+  --model-json boolean_forest/model/riscv_boolean_forest_model.json \
+  --cpp-out boolean_forest/generated/riscv_trackmaker_boolean_forest.inc \
+  --report-out boolean_forest/results/training_report.md
+```
+
+把新生成的 C++ include 应用到模拟器并重编译：
+
+```bash
+cp boolean_forest/generated/riscv_trackmaker_boolean_forest.inc \
+   ChampSim_riscv/src/riscv_trackmaker_boolean_forest.inc
+cd ChampSim_riscv
+make clean
+make -j"$(nproc)"
+```
+
 ## 仓库边界
 
 - RISC-V 链路所需源码和脚本都在本目录下，固定 workload 源码来自 `ChampSim_riscv/Track☆Maker/`。

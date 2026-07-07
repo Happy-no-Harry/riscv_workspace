@@ -450,7 +450,161 @@ experiments/datasets/<trace>.csv
 runner 汇总报告时只统计 `warmup == 0` 的 simulation 阶段记录。warmup 行仍写入 CSV，是为了
 调试和完整复现实验过程。
 
-## 12. report.md 如何生成
+## 12. RISC-V Boolean Forest 如何重训练
+
+当前布尔森林的训练脚本是：
+
+```text
+boolean_forest/train_riscv_boolean_forest.py
+```
+
+它不是直接从 `label_name` 学习当前分类器的输出，而是使用两类输入：
+
+1. 动态特征数据集：`experiments/datasets/<trace>.csv`。
+2. 人工语义标签表：`experiments/riscv_manual_semantics_47.md`。
+
+标签表中每一行提供一个 `(trace, PC) -> semantic label` 映射。训练脚本读取 CSV 后，只保留
+`warmup == 0` 的 simulation 行；如果某行的 `pc_hex` 能在标签表中找到，就把该 PC 的人工标签
+广播给这条动态 load 样本。也就是说，重训练时真正的监督信号来自
+`riscv_manual_semantics_47.md`，CSV 提供的是该 PC 在运行中的 normalized history 和布尔特征。
+
+标准重训练命令如下，在 `riscv_workspace` 根目录执行：
+
+```bash
+python3 boolean_forest/train_riscv_boolean_forest.py \
+  --data-dir experiments/datasets \
+  --manual-md experiments/riscv_manual_semantics_47.md \
+  --model-json boolean_forest/model/riscv_boolean_forest_model.json \
+  --cpp-out boolean_forest/generated/riscv_trackmaker_boolean_forest.inc \
+  --report-out boolean_forest/results/training_report.md
+```
+
+默认训练参数为：
+
+```text
+--trees 7
+--max-depth 4
+--min-leaf 64
+--per-pc-samples 5000
+--seed 42
+```
+
+这些参数可以直接加在命令后覆盖。例如希望每个 PC 采样更多动态实例：
+
+```bash
+python3 boolean_forest/train_riscv_boolean_forest.py \
+  --data-dir experiments/datasets \
+  --manual-md experiments/riscv_manual_semantics_47.md \
+  --model-json boolean_forest/model/riscv_boolean_forest_model.json \
+  --cpp-out boolean_forest/generated/riscv_trackmaker_boolean_forest.inc \
+  --report-out boolean_forest/results/training_report.md \
+  --per-pc-samples 10000
+```
+
+训练会更新三个文件：
+
+```text
+boolean_forest/model/riscv_boolean_forest_model.json
+boolean_forest/generated/riscv_trackmaker_boolean_forest.inc
+boolean_forest/results/training_report.md
+```
+
+其中 `generated/riscv_trackmaker_boolean_forest.inc` 是可编译进 ChampSim 的静态森林实现。
+要让 `ChampSim_riscv` 使用新模型，需要把它复制到源码目录并重编译：
+
+```bash
+cp boolean_forest/generated/riscv_trackmaker_boolean_forest.inc \
+   ChampSim_riscv/src/riscv_trackmaker_boolean_forest.inc
+
+cd ChampSim_riscv
+make clean
+make -j"$(nproc)"
+```
+
+如果只想复查训练质量，看：
+
+```text
+boolean_forest/results/training_report.md
+```
+
+重点关注：
+
+- dynamic accuracy on all labeled hotspot rows。
+- PC dominant matches。
+- Per-PC Results 中人工标签和 forest dominant 是否一致。
+
+## 13. 如何输入新的训练数据集
+
+训练脚本只要求 `--data-dir` 下存在若干 `<trace>.csv`，且这些文件名中的 `<trace>` 能和
+`riscv_manual_semantics_47.md` 里的 trace 名匹配。
+
+固定 workload 的数据集由正式 runner 生成：
+
+```bash
+python3 tools/run_riscv_classification.py
+```
+
+生成位置：
+
+```text
+experiments/datasets/<trace>.csv
+```
+
+任意 RISC-V ELF 的数据集可以用热点 PC 工具生成：
+
+```bash
+python3 tools/trace_from_hot_pcs.py \
+  --binary /path/to/program.rv64 \
+  --name my_trace \
+  --targets 0x1018c,0x10270 \
+  --limit 500000
+```
+
+这个命令的 CSV 默认位于：
+
+```text
+runs/my_trace/my_trace.csv
+```
+
+要把它作为当前布尔森林训练输入，按下面步骤接入：
+
+1. 复制或移动 CSV 到训练数据目录：
+
+```bash
+cp runs/my_trace/my_trace.csv experiments/datasets/my_trace.csv
+```
+
+2. 在 `experiments/riscv_manual_semantics_47.md` 的 `## Hot PC Semantics` 表中添加同名
+   `my_trace` 的 PC 标签行。训练脚本读取的是表中的 trace、RISC-V PC 和人工标签列，标签必须是：
+
+```text
+SIMPLE
+AFFINE
+DEP_1
+DEP_DEEP
+COMPLEX
+UNKNOWN
+```
+
+3. 重新运行第 12 节的训练命令。
+
+CSV 至少需要包含训练脚本实际读取的字段：
+
+```text
+warmup
+pc_hex
+normalized_history_token_0 ... normalized_history_token_5
+load_derived
+load_chain_depth
+last_token
+source_count
+history_valid
+```
+
+由 `ChampSim_riscv --trackmaker-dataset <csv>` 生成的 CSV 已经包含这些字段；手工准备 CSV 时需要保持
+列名一致。训练脚本会忽略没有人工标签的 PC，因此新数据集只有在标签表中补了对应 PC 后才会参与训练。
+
+## 14. report.md 如何生成
 
 所有 workload 跑完后，runner 读取：
 
@@ -476,7 +630,7 @@ experiments/run_manifest.json
 `run_manifest.json` 保存本次运行实际使用的 trace、anchor、skip、summary 等信息；`report.md`
 是适合人工阅读的压缩结果。
 
-## 13. 常用运行方式
+## 15. 常用运行方式
 
 完整正式流程：
 
@@ -515,7 +669,7 @@ python3 tools/run_riscv_classification.py --skip-build --skip-trace --skip-sim
 python3 tools/run_riscv_classification.py --allow-fallback-windows
 ```
 
-## 14. 当前流程的边界
+## 16. 当前流程的边界
 
 当前边界可以用一句话概括：
 
