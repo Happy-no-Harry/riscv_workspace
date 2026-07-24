@@ -15,7 +15,7 @@ cd /path/to/riscv_workspace
 
 ```bash
 cd /path/to/riscv_workspace/ChampSim_riscv
-./config.sh champsim_config.json
+python3 ./config.sh champsim_config.json
 make -j"$(nproc)"
 ```
 
@@ -44,6 +44,112 @@ python3 tools/run_riscv_classification.py --skip-build --skip-trace --skip-sim
 - `experiments/riscv_classification_vs_manual.md`
 - `experiments/run_manifest.json`
 - `experiments/effective_windows.json`
+
+## 方案一与方案二
+
+工作区包含两套独立的RISC-V ChampSim实验实现：
+
+| 方案 | 在线寄存器状态 | 当前分类器 | 实现目录 |
+|---|---|---|---|
+| 方案一 | 10-bit Minimal Feature Fingerprint | 单棵7节点树 | `experiments/scheme1_feature_fingerprint_workspace/` |
+| 方案二 | 32-bit ROTL+XOR+Seed Graph Hash | 3棵深度12 RF | `experiments/scheme2_graph_hash_workspace/` |
+
+两个实验模拟器只保存各自修改的`inc/`、`src/`和配置文件；未修改的模块、vcpkg与TrackMaker
+目录通过相对符号链接复用根目录`ChampSim_riscv`，避免在仓库中提交两套重复依赖。
+
+方案一保存与分类任务直接相关的少量语义特征；方案二保存较通用的计算图hash：
+
+```text
+H = ROTL32(H1,17) ^ ROTL32(H2,11) ^ Seed32[opcode]
+```
+
+方案二的8K-entry带Tag分类表目前只有离线硬件结构评估，尚未替换
+`ChampSim_riscv_graph_hash`中的RF分类器。三种结构的准确率和硬件资源对比见
+[`experiments/scheme1_scheme2_current_comparison.md`](experiments/scheme1_scheme2_current_comparison.md)。
+
+首次运行或修改源码后分别构建：
+
+```bash
+cd /path/to/riscv_workspace
+
+cd experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp
+python3 ./config.sh champsim_config.json
+make -j"$(nproc)"
+
+cd ../../scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash
+python3 ./config.sh champsim_config.json
+make -j"$(nproc)"
+```
+
+### 运行一个已有的anchored workload
+
+两个运行脚本都支持`--only <trace-name>`。例如只运行`load_seq_sum_500k`：
+
+```bash
+cd /path/to/riscv_workspace
+
+python3 experiments/scheme1_feature_fingerprint_workspace/scripts/run_feature_fp_traces.py \
+  --only load_seq_sum_500k
+
+python3 experiments/scheme2_graph_hash_workspace/scripts/run_graph_hash_traces.py \
+  --only load_seq_sum_500k
+```
+
+`--only`后可以给出一个或多个`tools/run_riscv_classification.py`中`WORKLOADS`已有的trace名称。
+单程序输出分别位于：
+
+```text
+方案一：
+  results/full_trace_datasets/<trace>.csv
+  results/full_trace_outs/<trace>.out
+
+方案二：
+  results/graph_hash_datasets/<trace>.csv
+  results/graph_hash_outs/<trace>.out
+```
+
+以上路径分别相对于对应的`scheme1_feature_fingerprint_workspace`和
+`scheme2_graph_hash_workspace`。脚本生成的汇总仍使用全局人工标签表；只跑一个trace时，应查看
+汇总中的该trace行或直接查看上述CSV，不要把其他未运行trace的`MISSING`当成分类错误。
+
+### 用方案一、二运行一个给定程序
+
+先按照下一节的方法为程序生成主trace和optrace。下面以`my_program`、最多500,000条指令为例：
+
+```bash
+cd /path/to/riscv_workspace
+python3 tools/trace_from_hot_pcs.py \
+  --binary /path/to/program.rv64 \
+  --name my_program \
+  --targets 0x1018c,0x10270 \
+  --limit 500000
+```
+
+然后把同一对trace分别交给两个模拟器。这里不设置warmup，并运行最多500,000条详细模拟指令：
+
+```bash
+experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim \
+  --hide-heartbeat \
+  --warmup-instructions 0 \
+  --simulation-instructions 500000 \
+  --trackmaker-dataset runs/my_program/my_program.scheme1.csv \
+  --op-traces runs/my_program/my_program.optrace \
+  runs/my_program/my_program.champsim \
+  > runs/my_program/my_program.scheme1.out
+
+experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim \
+  --hide-heartbeat \
+  --warmup-instructions 0 \
+  --simulation-instructions 500000 \
+  --trackmaker-dataset runs/my_program/my_program.scheme2.csv \
+  --op-traces runs/my_program/my_program.optrace \
+  runs/my_program/my_program.champsim \
+  > runs/my_program/my_program.scheme2.out
+```
+
+`.champsim`与`.optrace`必须来自同一次trace生成并保持一一对齐。若需要warmup，生成的trace总长度
+必须至少覆盖`warmup-instructions + simulation-instructions`。两个CSV包含每条动态load的分类
+结果以及各方案的在线fingerprint/hash，可用于逐PC统计或后续训练。
 
 ## 任意 RISC-V 程序
 

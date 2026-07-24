@@ -1,0 +1,1 @@
+../../../../ChampSim_riscv/src/json_printer.cc

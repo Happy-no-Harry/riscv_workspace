@@ -1,0 +1,880 @@
+{
+  "runs": [
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_seq_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_seq_sum_500k.optrace",
+        "experiments/traces/load_seq_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_seq_sum_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/load_seq_sum_500k.out",
+      "trace": "load_seq_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_stride_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_stride_sum_500k.optrace",
+        "experiments/traces/load_stride_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_stride_sum_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/load_stride_sum_500k.out",
+      "trace": "load_stride_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_gather_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_gather_sum_500k.optrace",
+        "experiments/traces/load_gather_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_gather_sum_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/load_gather_sum_500k.out",
+      "trace": "load_gather_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_chase_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_chase_sum_500k.optrace",
+        "experiments/traces/load_chase_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/load_chase_sum_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/load_chase_sum_500k.out",
+      "trace": "load_chase_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/atax_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/atax_func_500k.optrace",
+        "experiments/traces/atax_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/atax_func_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/atax_func_500k.out",
+      "trace": "atax_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bicg_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/bicg_func_500k.optrace",
+        "experiments/traces/bicg_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bicg_func_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/bicg_func_500k.out",
+      "trace": "bicg_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/mvt_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/mvt_func_500k.optrace",
+        "experiments/traces/mvt_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/mvt_func_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/mvt_func_500k.out",
+      "trace": "mvt_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "120000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bfs_bustep_500k.csv",
+        "--op-traces",
+        "experiments/traces/bfs_bustep_500k.optrace",
+        "experiments/traces/bfs_bustep_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bfs_bustep_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/bfs_bustep_500k.out",
+      "trace": "bfs_bustep_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "200000",
+        "-i",
+        "750000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/pr_g10_precall_1m.csv",
+        "--op-traces",
+        "experiments/traces/pr_g10_precall_1m.optrace",
+        "experiments/traces/pr_g10_precall_1m.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/pr_g10_precall_1m.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/pr_g10_precall_1m.out",
+      "trace": "pr_g10_precall_1m"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/cc_g12_afforest_500k.csv",
+        "--op-traces",
+        "experiments/traces/cc_g12_afforest_500k.optrace",
+        "experiments/traces/cc_g12_afforest_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/cc_g12_afforest_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/cc_g12_afforest_500k.out",
+      "trace": "cc_g12_afforest_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bc_g12_brandes_500k.csv",
+        "--op-traces",
+        "experiments/traces/bc_g12_brandes_500k.optrace",
+        "experiments/traces/bc_g12_brandes_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/bc_g12_brandes_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/bc_g12_brandes_500k.out",
+      "trace": "bc_g12_brandes_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/pr_spmv_g12_pull_500k.csv",
+        "--op-traces",
+        "experiments/traces/pr_spmv_g12_pull_500k.optrace",
+        "experiments/traces/pr_spmv_g12_pull_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/pr_spmv_g12_pull_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/pr_spmv_g12_pull_500k.out",
+      "trace": "pr_spmv_g12_pull_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/tc_g12_hybrid_500k.csv",
+        "--op-traces",
+        "experiments/traces/tc_g12_hybrid_500k.optrace",
+        "experiments/traces/tc_g12_hybrid_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/tc_g12_hybrid_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/tc_g12_hybrid_500k.out",
+      "trace": "tc_g12_hybrid_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme2_graph_hash_workspace/ChampSim_riscv_graph_hash/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/tc_g12_triangle_500k.csv",
+        "--op-traces",
+        "experiments/traces/tc_g12_triangle_500k.optrace",
+        "experiments/traces/tc_g12_triangle_500k.champsim"
+      ],
+      "dataset": "experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/tc_g12_triangle_500k.csv",
+      "stdout": "experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/tc_g12_triangle_500k.out",
+      "trace": "tc_g12_triangle_500k"
+    }
+  ],
+  "summary": {
+    "dynamic_accuracy_on_labeled_rows": 0.8816004545958063,
+    "dynamic_labeled_rows": 1182589,
+    "overall_distribution": {
+      "AFFINE": 836308,
+      "DEP_1": 441444,
+      "DEP_DEEP": 188761,
+      "SIMPLE": 87736
+    },
+    "pc_matches": 45,
+    "pc_rows": [
+      {
+        "distribution": {
+          "AFFINE": 31678,
+          "SIMPLE": 129
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10280",
+        "total": 31807,
+        "trace": "atax_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31678,
+          "SIMPLE": 129
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10284",
+        "total": 31807,
+        "trace": "atax_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 11489,
+          "DEP_1": 13558,
+          "DEP_DEEP": 333,
+          "SIMPLE": 12
+        },
+        "dominant": "DEP_1",
+        "manual": "AFFINE",
+        "match": false,
+        "pc": "0x1252c",
+        "total": 25392,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 2026,
+          "DEP_1": 23287,
+          "DEP_DEEP": 77,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x12538",
+        "total": 25392,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 5771,
+          "DEP_1": 4693,
+          "DEP_DEEP": 92,
+          "SIMPLE": 13
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1257c",
+        "total": 10569,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 3944,
+          "DEP_DEEP": 64,
+          "SIMPLE": 37
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1279c",
+        "total": 4045,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "SIMPLE": 1780
+        },
+        "dominant": "SIMPLE",
+        "manual": "SIMPLE",
+        "match": true,
+        "pc": "0x127a8",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1774,
+          "SIMPLE": 6
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x127b8",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1688,
+          "DEP_1": 86,
+          "SIMPLE": 6
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x127bc",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "SIMPLE": 1282
+        },
+        "dominant": "SIMPLE",
+        "manual": "SIMPLE",
+        "match": true,
+        "pc": "0x127c4",
+        "total": 1282,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 43,
+          "DEP_1": 1431,
+          "SIMPLE": 6
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x127d0",
+        "total": 1480,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 32,
+          "DEP_1": 26,
+          "DEP_DEEP": 1416,
+          "SIMPLE": 6
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x127e4",
+        "total": 1480,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1000,
+          "DEP_1": 199,
+          "DEP_DEEP": 36,
+          "SIMPLE": 5
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x12800",
+        "total": 1240,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31826,
+          "DEP_1": 160,
+          "DEP_DEEP": 6,
+          "SIMPLE": 131
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a0",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31992,
+          "SIMPLE": 131
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a4",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 28220,
+          "SIMPLE": 3903
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a8",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31828,
+          "DEP_1": 159,
+          "DEP_DEEP": 6,
+          "SIMPLE": 131
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c0",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31994,
+          "SIMPLE": 130
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c4",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 28220,
+          "SIMPLE": 3904
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c8",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8010,
+          "SIMPLE": 128
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10900",
+        "total": 8138,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8010,
+          "SIMPLE": 128
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10904",
+        "total": 8138,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 6201,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x10924",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 6088,
+          "SIMPLE": 114
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10928",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_DEEP": 6201,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10934",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 95,
+          "DEP_1": 6065,
+          "DEP_DEEP": 9
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x10978",
+        "total": 6169,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8192
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10998",
+        "total": 8192,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 8192
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x109a4",
+        "total": 8192,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_DEEP": 87124,
+          "SIMPLE": 2837
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10270",
+        "total": 89961,
+        "trace": "load_chase_sum_500k"
+      },
+      {
+        "distribution": {
+          "DEP_DEEP": 87124,
+          "SIMPLE": 2838
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10278",
+        "total": 89962,
+        "trace": "load_chase_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 62230,
+          "SIMPLE": 2027
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x101d8",
+        "total": 64257,
+        "trace": "load_gather_sum_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 64238,
+          "SIMPLE": 19
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x101e8",
+        "total": 64257,
+        "trace": "load_gather_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1124,
+          "SIMPLE": 36
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1018c",
+        "total": 1160,
+        "trace": "load_seq_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 565,
+          "SIMPLE": 18
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10194",
+        "total": 583,
+        "trace": "load_stride_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 62223,
+          "SIMPLE": 2024
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a8",
+        "total": 64247,
+        "trace": "mvt_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 64111,
+          "SIMPLE": 135
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102ac",
+        "total": 64246,
+        "trace": "mvt_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4316,
+          "DEP_DEEP": 113,
+          "SIMPLE": 26
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121c0",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4316,
+          "DEP_DEEP": 113,
+          "SIMPLE": 26
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121c4",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 41984,
+          "DEP_1": 49025,
+          "DEP_DEEP": 874,
+          "SIMPLE": 48
+        },
+        "dominant": "DEP_1",
+        "manual": "AFFINE",
+        "match": false,
+        "pc": "0x121d0",
+        "total": 91931,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 10043,
+          "DEP_1": 81355,
+          "DEP_DEEP": 531,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x121e0",
+        "total": 91931,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4315,
+          "DEP_DEEP": 113,
+          "SIMPLE": 27
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121f4",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 29410,
+          "DEP_1": 28943,
+          "DEP_DEEP": 803,
+          "SIMPLE": 18
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121e0",
+        "total": 59174,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 3678,
+          "DEP_1": 55242,
+          "DEP_DEEP": 252,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x121f0",
+        "total": 59174,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 2321,
+          "SIMPLE": 75
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x12204",
+        "total": 2396,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4727,
+          "DEP_1": 3262,
+          "DEP_DEEP": 93,
+          "SIMPLE": 9
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1c940",
+        "total": 8091,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 642,
+          "DEP_1": 7421,
+          "DEP_DEEP": 27,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x1c954",
+        "total": 8091,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 5020,
+          "DEP_DEEP": 221
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1ca04",
+        "total": 5241,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 14148,
+          "DEP_DEEP": 364
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1ca18",
+        "total": 14512,
+        "trace": "tc_g12_triangle_500k"
+      }
+    ],
+    "pc_total": 47,
+    "rows_by_trace": {
+      "atax_func_500k": 148770,
+      "bc_g12_brandes_500k": 108887,
+      "bfs_bustep_500k": 25340,
+      "bicg_func_500k": 192741,
+      "cc_g12_afforest_500k": 94131,
+      "load_chase_sum_500k": 179923,
+      "load_gather_sum_500k": 128514,
+      "load_seq_sum_500k": 1160,
+      "load_stride_sum_500k": 583,
+      "mvt_func_500k": 128509,
+      "pr_g10_precall_1m": 206153,
+      "pr_spmv_g12_pull_500k": 125536,
+      "tc_g12_hybrid_500k": 111965,
+      "tc_g12_triangle_500k": 102037
+    },
+    "unique_hashes": 14329
+  }
+}

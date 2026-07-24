@@ -14,6 +14,15 @@ experiments/datasets/
 experiments/outs/
 experiments/probes/
 
+# Scheme-specific generated datasets, simulator logs, and generated classifiers.
+# Keep the compact Markdown/JSON summaries and final models under version control.
+experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/
+experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/
+experiments/scheme1_feature_fingerprint_workspace/generated/
+experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/
+experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/
+experiments/scheme2_graph_hash_workspace/generated/
+
 # Ad-hoc single-program runs from tools/trace_from_hot_pcs.py.
 runs/
 

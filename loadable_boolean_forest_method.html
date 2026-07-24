@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可加载单比特随机森林硬件方法</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --ink: #19212c;
+      --muted: #5a6675;
+      --line: #d9e0e8;
+      --nav: #121923;
+      --nav-muted: #aebdca;
+      --blue: #1d4ed8;
+      --green: #0f766e;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --soft-blue: #eaf1ff;
+      --soft-green: #e7f5f2;
+      --soft-amber: #fff2dd;
+      --code-bg: #101722;
+      --paper-shadow: 0 18px 44px rgba(25, 33, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f7f9fc 0%, var(--bg) 100%);
+      color: var(--ink);
+      font: 16px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
+        "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 292px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 32px 24px;
+      overflow: auto;
+      background: var(--nav);
+      color: #eef5fb;
+    }
+
+    aside h1 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+
+    aside p {
+      margin: 0 0 24px;
+      color: var(--nav-muted);
+      font-size: 14px;
+    }
+
+    nav a {
+      display: block;
+      padding: 9px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      color: #dce8f1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 36px 80px;
+    }
+
+    .hero {
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--paper-shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0 0 14px;
+      max-width: 860px;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 880px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section {
+      margin: 20px 0;
+      padding: 30px 34px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    code {
+      padding: 0.12em 0.35em;
+      background: #eef2f7;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow: auto;
+      margin: 16px 0;
+      padding: 16px 18px;
+      border-radius: 8px;
+      background: var(--code-bg);
+      color: #f1f7fb;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      font-size: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f4f8;
+      font-weight: 700;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-left: 5px solid var(--green);
+      background: var(--soft-green);
+    }
+
+    .warn {
+      border-left-color: var(--amber);
+      background: var(--soft-amber);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .triple {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .box {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      border-radius: 8px;
+    }
+
+    .box h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stage {
+      min-height: 112px;
+      padding: 14px 12px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      background: #fbfdff;
+      border-radius: 8px;
+    }
+
+    .stage:nth-child(2) {
+      border-top-color: var(--green);
+    }
+
+    .stage:nth-child(3) {
+      border-top-color: var(--amber);
+    }
+
+    .stage:nth-child(4) {
+      border-top-color: #7c3aed;
+    }
+
+    .stage:nth-child(5) {
+      border-top-color: var(--red);
+    }
+
+    .stage b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .stage span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #344054;
+      font-size: 13px;
+    }
+
+    .formula {
+      margin: 16px 0;
+      padding: 16px 18px;
+      border: 1px solid #bfd1ea;
+      border-radius: 8px;
+      background: var(--soft-blue);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        display: block;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+      }
+
+      main {
+        padding: 24px 18px 56px;
+      }
+
+      .hero, section {
+        padding: 24px 20px;
+      }
+
+      .grid, .triple, .pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h1>可加载单比特随机森林</h1>
+      <p>一种与具体使用场景解耦的硬件预测/分类方法</p>
+      <nav aria-label="目录">
+        <a href="#summary">1. 方法一句话</a>
+        <a href="#flow">2. 端到端流程</a>
+        <a href="#training">3. 训练约束</a>
+        <a href="#compile">4. 规则编译</a>
+        <a href="#hardware">5. 硬件执行</a>
+        <a href="#loading">6. 模型加载</a>
+        <a href="#adapt">7. 在线校准</a>
+        <a href="#format">8. 模型镜像</a>
+        <a href="#cost">9. 成本与边界</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Loadable Boolean Forest</p>
+        <h2>把随机森林变成固定硬件可执行、模型可加载的布尔规则表</h2>
+        <p>
+          这里描述的是方法本身，核心思想是：先把所有输入转成单比特
+          predicate，再训练受硬件约束的浅层随机森林，最后把每条叶子路径编译成 <code>mask/value</code> 规则。
+          硬件只实现通用的 rule matcher、tree reducer 和 vote accumulator；具体模型作为数据加载。
+        </p>
+      </header>
+
+      <section id="summary">
+        <h2>1. 方法一句话</h2>
+        <div class="callout">
+          <strong>单比特随机森林硬件部署方法：</strong>
+          将多种运行时状态、历史信息或上下文信号预处理为 0/1 predicate；训练只在这些 predicate 上分裂的浅层随机森林；
+          把每个 leaf path 转换为布尔规则；在硬件中用可加载规则表并行匹配，再按树投票输出二值决策或置信度。
+        </div>
+
+        <div class="grid triple">
+          <div class="box">
+            <h3>固定的是硬件</h3>
+            <p>predicate 输入、规则表、匹配阵列、树级归约、森林投票和加载协议。</p>
+          </div>
+          <div class="box">
+            <h3>变化的是模型</h3>
+            <p>不同任务、程序、输入类别或 phase 只替换 <code>mask/value/vote</code> 表项。</p>
+          </div>
+          <div class="box">
+            <h3>保留的是 RF 结构</h3>
+            <p>多棵弱树、多路径分区和多数投票仍然存在，只是被表示成规则表。</p>
+          </div>
+        </div>
+
+        <p>
+          该方法适用于任何可以被写成“硬件在某个事件点做 0/1 判断”的问题。输出语义由使用方定义：
+          action A 或 action B、允许或抑制、高优先级或低优先级、选择路径 0 或路径 1。方法本身不绑定具体策略。
+        </p>
+      </section>
+
+      <section id="flow">
+        <h2>2. 端到端流程</h2>
+        <div class="pipeline">
+          <div class="stage">
+            <b>采集样本</b>
+            <span>记录事件点可见的上下文、运行时状态和监督标签。</span>
+          </div>
+          <div class="stage">
+            <b>单比特化</b>
+            <span>把原始数值、类别和历史统计转换为 predicate bits。</span>
+          </div>
+          <div class="stage">
+            <b>约束训练</b>
+            <span>训练浅层、少树、叶子数受限的 Boolean Random Forest。</span>
+          </div>
+          <div class="stage">
+            <b>规则编译</b>
+            <span>把每条 leaf path 导出为 <code>tree_id, vote, mask, value</code>。</span>
+          </div>
+          <div class="stage">
+            <b>硬件加载</b>
+            <span>运行时写入规则表，硬件匹配、投票，并可按反馈校准。</span>
+          </div>
+        </div>
+
+        <pre><code>offline:
+    raw event log
+        -> predicate extraction
+        -> binary labels
+        -> hardware-aware RF training
+        -> RF-to-rule compilation
+        -> model image
+
+runtime:
+    event context
+        -> same predicate extraction
+        -> rule table lookup
+        -> per-tree vote
+        -> forest vote / confidence
+        -> output decision</code></pre>
+      </section>
+
+      <section id="training">
+        <h2>3. 训练约束</h2>
+        <p>
+          训练阶段不是直接训练任意 sklearn 随机森林，然后再强行塞进硬件。训练从一开始就遵守硬件约束，
+          因为这些约束决定最终规则表能否放下、能否并行匹配、能否在目标时序内完成。
+        </p>
+
+        <h3>输入特征必须是单比特 predicate</h3>
+        <p>
+          所有输入特征为 <code>0/1</code>。如果原始信号是多比特数值，先在前端变成 predicate：
+          <code>x &gt; T</code>、<code>x == K</code>、<code>hash(x)[i]</code>、<code>counter_saturated</code>、
+          <code>recent_event_seen</code> 等。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>原始信息类型</th>
+              <th>predicate 化方式</th>
+              <th>硬件意义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>数值计数器</td>
+              <td><code>counter &gt; 3</code>、<code>counter == 0</code></td>
+              <td>比较器只在 feature extractor 中出现，不进入树匹配路径</td>
+            </tr>
+            <tr>
+              <td>地址、ID、PC、队列号</td>
+              <td>低位、hash bit、region bit</td>
+              <td>保留可学习的离散模式，避免完整宽度比较</td>
+            </tr>
+            <tr>
+              <td>历史行为</td>
+              <td><code>seen_recently</code>、<code>stride_repeat</code>、<code>pressure_high</code></td>
+              <td>由小表、饱和计数器或滑动窗口维护</td>
+            </tr>
+            <tr>
+              <td>类别状态</td>
+              <td>one-hot 或少量类别 predicate</td>
+              <td>统一进入同一套 Boolean Forest fabric</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>树模型必须受硬件预算限制</h3>
+        <ul>
+          <li><strong>树数量：</strong>通常限制为 8、16 或 32 棵，决定 vote reducer 的规模。</li>
+          <li><strong>树深度：</strong>常用深度 3 到 5；深度越大，单条规则需要的 predicate 项越多。</li>
+          <li><strong>叶子数量：</strong>叶子数约等于规则数，直接决定规则 SRAM 或寄存器文件大小。</li>
+          <li><strong>最小叶子样本：</strong>抑制过拟合，也减少无意义的细碎规则。</li>
+          <li><strong>特征数量：</strong>限制为 32 或 64 bit 时，<code>mask/value</code> 可用一个机器字表示。</li>
+        </ul>
+
+        <h3>标签与损失不绑定场景</h3>
+        <p>
+          标签只需要是二值监督信号：<code>y=1</code> 表示当前事件应该选择正类动作，<code>y=0</code> 表示负类动作。
+          多输出问题可以训练多个森林；多类别问题可以用 one-vs-rest、多棵二值森林或把输出 vote 扩展为 class id。
+        </p>
+
+        <div class="warn callout">
+          <strong>关键边界：</strong>
+          训练和部署必须使用同一套 predicate 定义。训练时的 feature bit 顺序、含义、更新时机和运行时硬件必须一致，
+          否则加载的规则表虽然格式正确，语义会错。
+        </div>
+      </section>
+
+      <section id="compile">
+        <h2>4. 从树到规则表</h2>
+
+        <h3>单比特阈值退化为布尔文字</h3>
+        <p>
+          因为特征只可能是 0 或 1，决策树节点的阈值可以固定为 <code>0.5</code>：
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>树节点判断</th>
+              <th>单比特含义</th>
+              <th>布尔表达式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>feature_i &lt;= 0.5</code></td>
+              <td><code>feature_i = 0</code></td>
+              <td><code>~feature_i</code></td>
+            </tr>
+            <tr>
+              <td><code>feature_i &gt; 0.5</code></td>
+              <td><code>feature_i = 1</code></td>
+              <td><code>feature_i</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>叶子路径是 AND，同类叶子是 OR</h3>
+        <p>
+          一条 root-to-leaf 路径就是路径上所有文字的 AND。例如：
+        </p>
+        <pre><code>leaf_7 condition:
+    f0 == 1
+    f3 == 0
+    f5 == 1
+
+leaf_7 = f0 & ~f3 & f5</code></pre>
+
+        <p>
+          对一棵树，所有 vote 为 1 的叶子可以 OR 在一起得到该树的正类表达式；所有 vote 为 0 的叶子得到负类表达式。
+          实际硬件中不需要显式综合成大 OR 门，而是把每个 leaf 作为一条 rule 存表，按 <code>tree_id</code> 归约。
+        </p>
+
+        <h3>叶子规则的 mask/value 编码</h3>
+        <p>
+          对 <code>leaf_7 = f0 &amp; ~f3 &amp; f5</code>，假设 feature vector 至少 6 bit：
+        </p>
+        <pre><code>care bits: f0, f3, f5
+mask  = 101001b
+value = 100001b</code></pre>
+
+        <div class="formula">
+          match = (((feature_bits XOR value) AND mask) == 0)
+        </div>
+
+        <p>
+          <code>mask</code> 标记这条 leaf path 关心哪些 bit；<code>value</code> 标记这些 bit 必须取什么值。
+          未出现在路径上的特征都是 don't-care，不消耗比较逻辑。
+        </p>
+
+        <h3>森林投票</h3>
+        <p>
+          每棵树输出一个 vote，多棵树做多数投票或带 margin 的投票。margin 可以作为置信度：
+          当正负票差足够大时输出 Boolean Forest 决策；票差小则输出“低置信度”，交给上层策略或默认动作。
+        </p>
+        <pre><code>for each tree:
+    tree_vote = vote of matched leaf
+
+positive_votes = sum(tree_vote == 1)
+negative_votes = tree_count - positive_votes
+margin = abs(positive_votes - negative_votes)
+
+if margin >= margin_threshold:
+    output = positive_votes > negative_votes
+    valid = 1
+else:
+    output = default_action
+    valid = 0</code></pre>
+      </section>
+
+      <section id="hardware">
+        <h2>5. 硬件执行结构</h2>
+        <p>
+          硬件不执行“树遍历”。它执行的是固定宽度 predicate 生成、规则匹配和投票归约。
+          这使得模型更新变成写数据表，而不是重新综合组合逻辑。
+        </p>
+
+        <pre><code>event context
+    -> predicate extractor
+    -> feature_bits[N-1:0]
+    -> rule table: {valid, tree_id, vote, mask, value, counter}
+    -> parallel / banked rule matcher
+    -> per-tree matched leaf selection
+    -> forest vote accumulator
+    -> {decision, confidence, model_id}</code></pre>
+
+        <table>
+          <thead>
+            <tr>
+              <th>模块</th>
+              <th>功能</th>
+              <th>可复用性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Predicate extractor</td>
+              <td>把事件上下文转换成固定顺序的单比特向量</td>
+              <td>与场景有关，但接口固定</td>
+            </tr>
+            <tr>
+              <td>Rule table</td>
+              <td>保存可加载的 <code>mask/value/vote</code> 表项</td>
+              <td>完全通用</td>
+            </tr>
+            <tr>
+              <td>Rule matcher</td>
+              <td>并行计算 <code>(((features ^ value) &amp; mask) == 0)</code></td>
+              <td>完全通用</td>
+            </tr>
+            <tr>
+              <td>Tree reducer</td>
+              <td>按 <code>tree_id</code> 找到每棵树的匹配叶子和 vote</td>
+              <td>完全通用</td>
+            </tr>
+            <tr>
+              <td>Vote accumulator</td>
+              <td>统计正负票，输出决策和 margin</td>
+              <td>完全通用</td>
+            </tr>
+            <tr>
+              <td>Calibration counters</td>
+              <td>按运行时反馈微调 leaf confidence 或有效 vote</td>
+              <td>可选通用模块</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          如果规则数量较少，可以全并行匹配；如果规则数量较大，可以 banked matching，分多拍完成，
+          或先用简单索引 predicate 分桶。方法本身不要求某一种具体实现。
+        </p>
+      </section>
+
+      <section id="loading">
+        <h2>6. 可加载模型机制</h2>
+        <p>
+          可加载是这套方法与“把一棵树硬连线进 RTL”的关键区别。硬件是固定执行引擎，模型是可替换的数据镜像。
+          同一块硬件可以加载不同任务、不同程序、不同输入类别或不同 phase 的模型。
+        </p>
+
+        <h3>双缓冲加载协议</h3>
+        <pre><code>1. runtime selects model_id
+2. write header to shadow bank:
+       version, feature_count, tree_count, rule_count, margin
+3. stream rule entries:
+       valid, tree_id, vote, mask, value, init_counter
+4. hardware checks count, bounds, checksum and valid bits
+5. runtime writes COMMIT
+6. active bank switches at a safe event boundary
+7. old active bank becomes the next shadow bank</code></pre>
+
+        <p>
+          双缓冲的目标是让模型替换不影响正在进行的事件处理。切换期间可以临时输出默认动作，
+          或保持旧模型直到新模型完成校验。
+        </p>
+
+        <h3>谁负责加载</h3>
+        <div class="grid">
+          <div class="box">
+            <h3>软件或 runtime</h3>
+            <p>根据程序、配置、profile、输入类别、phase detector 或采样结果选择 model image。</p>
+          </div>
+          <div class="box">
+            <h3>硬件执行引擎</h3>
+            <p>只验证镜像格式、写入规则表、切换 bank，并在每个事件点执行匹配和投票。</p>
+          </div>
+        </div>
+
+        <p>
+          因为 <code>mask/value</code> 是数据而不是门级结构，模型加载可以通过 MMIO、firmware table、DMA 或配置寄存器完成。
+          这使得方法可以先在模拟器中用文本模型文件验证，再逐步收敛到真实硬件接口。
+        </p>
+      </section>
+
+      <section id="adapt">
+        <h2>7. 在线校准与置信度</h2>
+        <p>
+          基础版本可以完全离线训练、运行时只读规则表。增强版本可以给每条 leaf 增加 2 到 3 bit 饱和计数器，
+          用实际反馈修正 leaf 的有效 vote 或 confidence。
+        </p>
+
+        <pre><code>on prediction:
+    matched_leaf_ids are recorded with the event
+
+on later feedback:
+    if prediction was correct:
+        counter[matched_leaf]++
+    else:
+        counter[matched_leaf]--
+
+effective_vote = counter[leaf] >= counter_threshold</code></pre>
+
+        <p>
+          在线校准不改变树结构，也不改变 <code>mask/value</code>。它只调整叶子当前更偏向正类还是负类。
+          因此它比在线训练随机森林简单得多，同时能缓解输入变化、phase 变化和 profile 偏差。
+        </p>
+
+        <h3>置信度门控</h3>
+        <p>
+          Boolean Forest 可以只在票差足够大时输出有效决策。上层系统看到 <code>valid=0</code> 时使用默认动作。
+          这样模型不确定时不会被迫覆盖稳定策略。
+        </p>
+        <pre><code>if vote_margin >= margin_threshold and enough_rules_matched:
+    decision_valid = 1
+else:
+    decision_valid = 0</code></pre>
+      </section>
+
+      <section id="format">
+        <h2>8. 模型镜像格式</h2>
+        <p>
+          一个最小可加载模型只需要 header、feature map 和 rule entries。下面是文本形态，硬件实现可以等价地打包成二进制镜像。
+        </p>
+
+        <pre><code># Loadable Boolean Forest rule table
+version 1
+features 8
+trees 4
+rules 10
+margin 2
+model_id phase_a_detector_v3
+
+feature 0 event_type_is_write
+feature 1 source_hash_0
+feature 2 source_hash_1
+feature 3 recent_same_source
+feature 4 recent_same_target
+feature 5 pressure_high
+feature 6 queue_near_full
+feature 7 phase_reuse_high
+
+# rule tree_id vote mask value init_counter
+rule 0 1 0x29 0x09 3
+rule 0 0 0x61 0x20 1
+rule 1 1 0x8c 0x84 3
+rule 1 0 0x32 0x02 0
+rule 2 1 0xc8 0x88 2
+rule 2 0 0x58 0x10 1
+rule 3 1 0xa1 0x81 3
+rule 3 0 0x44 0x00 1</code></pre>
+
+        <table>
+          <thead>
+            <tr>
+              <th>字段</th>
+              <th>是否必须</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>features</code></td>
+              <td>必须</td>
+              <td>feature bit 宽度，决定 <code>mask/value</code> 宽度</td>
+            </tr>
+            <tr>
+              <td><code>trees</code></td>
+              <td>必须</td>
+              <td>森林树数量，决定 vote accumulator 范围</td>
+            </tr>
+            <tr>
+              <td><code>margin</code></td>
+              <td>建议</td>
+              <td>置信度门控阈值</td>
+            </tr>
+            <tr>
+              <td><code>feature map</code></td>
+              <td>调试必须</td>
+              <td>软件、模拟器和硬件验证时对齐 predicate 语义</td>
+            </tr>
+            <tr>
+              <td><code>rule</code></td>
+              <td>必须</td>
+              <td>每条 leaf path 的 <code>tree_id/vote/mask/value</code></td>
+            </tr>
+            <tr>
+              <td><code>init_counter</code></td>
+              <td>可选</td>
+              <td>在线校准的初始 confidence</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cost">
+        <h2>9. 成本、优势与边界</h2>
+
+        <h3>硬件成本估算方式</h3>
+        <p>
+          规则表成本可以粗略按以下方式估计：
+        </p>
+        <pre><code>entry_bits =
+    valid_bits
+  + tree_id_bits
+  + vote_bits
+  + feature_count      # mask
+  + feature_count      # value
+  + counter_bits
+
+table_bits = rule_count * entry_bits</code></pre>
+
+        <p>
+          例如 128 条规则、32 个 predicate、32 棵树、3 bit counter：
+          <code>entry_bits = 1 + 5 + 1 + 32 + 32 + 3 = 74 bit</code>，
+          规则表约 <code>9472 bit</code>，约 1.2 KB。真实实现还需要 header、valid bitmap、reducer 状态和布线成本。
+        </p>
+
+        <h3>优势</h3>
+        <ul>
+          <li>把随机森林推理化简成 XOR、AND、zero-compare、OR 和加法计票。</li>
+          <li>模型是可加载数据，硬件不随训练集改变。</li>
+          <li>规则天然稀疏；路径没有出现的 feature 是 don't-care。</li>
+          <li>可通过树数、深度、叶子数、feature 数直接控制面积和延迟。</li>
+          <li>支持离线 profile、运行时切换和轻量在线校准。</li>
+        </ul>
+
+        <h3>边界</h3>
+        <ul>
+          <li>如果有用信号无法表达为少量 predicate，模型效果会受限。</li>
+          <li>如果必须使用很深的树或大量叶子，规则表和匹配延迟会变大。</li>
+          <li>如果训练和运行时 predicate 语义不一致，模型会失效。</li>
+          <li>如果目标决策需要复杂连续值输出，单个二值 Boolean Forest 需要扩展为多森林或多位输出。</li>
+        </ul>
+
+        <div class="callout">
+          <strong>核心：</strong>
+          定义了一个通用的 Boolean Forest execution fabric。
+          训练产物被编译成可加载规则镜像；硬件只负责快速匹配、按树投票和根据置信度输出决策。
+        </div>
+
+              </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+../../../../ChampSim_riscv/inc/inf_stream.h

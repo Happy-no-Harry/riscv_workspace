@@ -1,0 +1,862 @@
+{
+  "runs": [
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_seq_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_seq_sum_500k.optrace",
+        "experiments/traces/load_seq_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_seq_sum_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/load_seq_sum_500k.out",
+      "trace": "load_seq_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_stride_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_stride_sum_500k.optrace",
+        "experiments/traces/load_stride_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_stride_sum_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/load_stride_sum_500k.out",
+      "trace": "load_stride_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_gather_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_gather_sum_500k.optrace",
+        "experiments/traces/load_gather_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_gather_sum_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/load_gather_sum_500k.out",
+      "trace": "load_gather_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_chase_sum_500k.csv",
+        "--op-traces",
+        "experiments/traces/load_chase_sum_500k.optrace",
+        "experiments/traces/load_chase_sum_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/load_chase_sum_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/load_chase_sum_500k.out",
+      "trace": "load_chase_sum_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/atax_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/atax_func_500k.optrace",
+        "experiments/traces/atax_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/atax_func_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/atax_func_500k.out",
+      "trace": "atax_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bicg_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/bicg_func_500k.optrace",
+        "experiments/traces/bicg_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bicg_func_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/bicg_func_500k.out",
+      "trace": "bicg_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/mvt_func_500k.csv",
+        "--op-traces",
+        "experiments/traces/mvt_func_500k.optrace",
+        "experiments/traces/mvt_func_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/mvt_func_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/mvt_func_500k.out",
+      "trace": "mvt_func_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "120000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bfs_bustep_500k.csv",
+        "--op-traces",
+        "experiments/traces/bfs_bustep_500k.optrace",
+        "experiments/traces/bfs_bustep_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bfs_bustep_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/bfs_bustep_500k.out",
+      "trace": "bfs_bustep_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "200000",
+        "-i",
+        "750000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/pr_g10_precall_1m.csv",
+        "--op-traces",
+        "experiments/traces/pr_g10_precall_1m.optrace",
+        "experiments/traces/pr_g10_precall_1m.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/pr_g10_precall_1m.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/pr_g10_precall_1m.out",
+      "trace": "pr_g10_precall_1m"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/cc_g12_afforest_500k.csv",
+        "--op-traces",
+        "experiments/traces/cc_g12_afforest_500k.optrace",
+        "experiments/traces/cc_g12_afforest_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/cc_g12_afforest_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/cc_g12_afforest_500k.out",
+      "trace": "cc_g12_afforest_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bc_g12_brandes_500k.csv",
+        "--op-traces",
+        "experiments/traces/bc_g12_brandes_500k.optrace",
+        "experiments/traces/bc_g12_brandes_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/bc_g12_brandes_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/bc_g12_brandes_500k.out",
+      "trace": "bc_g12_brandes_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/pr_spmv_g12_pull_500k.csv",
+        "--op-traces",
+        "experiments/traces/pr_spmv_g12_pull_500k.optrace",
+        "experiments/traces/pr_spmv_g12_pull_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/pr_spmv_g12_pull_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/pr_spmv_g12_pull_500k.out",
+      "trace": "pr_spmv_g12_pull_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/tc_g12_hybrid_500k.csv",
+        "--op-traces",
+        "experiments/traces/tc_g12_hybrid_500k.optrace",
+        "experiments/traces/tc_g12_hybrid_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/tc_g12_hybrid_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/tc_g12_hybrid_500k.out",
+      "trace": "tc_g12_hybrid_500k"
+    },
+    {
+      "cmd": [
+        "experiments/scheme1_feature_fingerprint_workspace/ChampSim_riscv_feature_fp/bin/champsim",
+        "--hide-heartbeat",
+        "-w",
+        "1000",
+        "-i",
+        "450000",
+        "--trackmaker-dataset",
+        "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/tc_g12_triangle_500k.csv",
+        "--op-traces",
+        "experiments/traces/tc_g12_triangle_500k.optrace",
+        "experiments/traces/tc_g12_triangle_500k.champsim"
+      ],
+      "dataset": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_datasets/tc_g12_triangle_500k.csv",
+      "stdout": "experiments/scheme1_feature_fingerprint_workspace/results/full_trace_outs/tc_g12_triangle_500k.out",
+      "trace": "tc_g12_triangle_500k"
+    }
+  ],
+  "summary": {
+    "dynamic_accuracy_on_labeled_rows": 0.9511106563649755,
+    "dynamic_labeled_rows": 1182589,
+    "missing": [],
+    "overall_distribution": {
+      "AFFINE": 935795,
+      "DEP_1": 322299,
+      "DEP_DEEP": 220721,
+      "SIMPLE": 75434
+    },
+    "pc_matches": 47,
+    "pc_rows": [
+      {
+        "distribution": {
+          "AFFINE": 31796,
+          "SIMPLE": 11
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10280",
+        "total": 31807,
+        "trace": "atax_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 31796,
+          "SIMPLE": 11
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10284",
+        "total": 31807,
+        "trace": "atax_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 24029,
+          "DEP_1": 450,
+          "DEP_DEEP": 911,
+          "SIMPLE": 2
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1252c",
+        "total": 25392,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 24698,
+          "DEP_DEEP": 692,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x12538",
+        "total": 25392,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 10476,
+          "DEP_1": 90,
+          "SIMPLE": 3
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1257c",
+        "total": 10569,
+        "trace": "bc_g12_brandes_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4021,
+          "DEP_1": 17,
+          "SIMPLE": 7
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1279c",
+        "total": 4045,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "SIMPLE": 1780
+        },
+        "dominant": "SIMPLE",
+        "manual": "SIMPLE",
+        "match": true,
+        "pc": "0x127a8",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1774,
+          "SIMPLE": 6
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x127b8",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1774,
+          "SIMPLE": 6
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x127bc",
+        "total": 1780,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "SIMPLE": 1282
+        },
+        "dominant": "SIMPLE",
+        "manual": "SIMPLE",
+        "match": true,
+        "pc": "0x127c4",
+        "total": 1282,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 1474,
+          "SIMPLE": 6
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x127d0",
+        "total": 1480,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 32,
+          "DEP_DEEP": 1442,
+          "SIMPLE": 6
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x127e4",
+        "total": 1480,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1235,
+          "SIMPLE": 5
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x12800",
+        "total": 1240,
+        "trace": "bfs_bustep_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 32113,
+          "SIMPLE": 10
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a0",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 32113,
+          "SIMPLE": 10
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a4",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 28220,
+          "SIMPLE": 3903
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a8",
+        "total": 32123,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 32114,
+          "SIMPLE": 10
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c0",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 32115,
+          "SIMPLE": 9
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c4",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 28220,
+          "SIMPLE": 3904
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102c8",
+        "total": 32124,
+        "trace": "bicg_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8136,
+          "SIMPLE": 2
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10900",
+        "total": 8138,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8136,
+          "SIMPLE": 2
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10904",
+        "total": 8138,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1,
+          "DEP_1": 6200,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x10924",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 6201,
+          "SIMPLE": 1
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10928",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 1,
+          "DEP_DEEP": 6200,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10934",
+        "total": 6202,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 4506,
+          "DEP_DEEP": 1663
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x10978",
+        "total": 6169,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 8192
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10998",
+        "total": 8192,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 8192
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x109a4",
+        "total": 8192,
+        "trace": "cc_g12_afforest_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 1,
+          "DEP_DEEP": 89933,
+          "SIMPLE": 27
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10270",
+        "total": 89961,
+        "trace": "load_chase_sum_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 1,
+          "DEP_DEEP": 89933,
+          "SIMPLE": 28
+        },
+        "dominant": "DEP_DEEP",
+        "manual": "DEP_DEEP",
+        "match": true,
+        "pc": "0x10278",
+        "total": 89962,
+        "trace": "load_chase_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 64237,
+          "SIMPLE": 20
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x101d8",
+        "total": 64257,
+        "trace": "load_gather_sum_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 64238,
+          "SIMPLE": 19
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x101e8",
+        "total": 64257,
+        "trace": "load_gather_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 1160
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1018c",
+        "total": 1160,
+        "trace": "load_seq_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 583
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x10194",
+        "total": 583,
+        "trace": "load_stride_sum_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 64230,
+          "SIMPLE": 17
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102a8",
+        "total": 64247,
+        "trace": "mvt_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 64229,
+          "SIMPLE": 17
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x102ac",
+        "total": 64246,
+        "trace": "mvt_func_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4431,
+          "DEP_1": 24
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121c0",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4431,
+          "DEP_1": 24
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121c4",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 73877,
+          "DEP_1": 18011,
+          "DEP_DEEP": 40,
+          "SIMPLE": 3
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121d0",
+        "total": 91931,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "DEP_1": 81572,
+          "DEP_DEEP": 10357,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x121e0",
+        "total": 91931,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4430,
+          "DEP_1": 24,
+          "SIMPLE": 1
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121f4",
+        "total": 4455,
+        "trace": "pr_g10_precall_1m"
+      },
+      {
+        "distribution": {
+          "AFFINE": 50289,
+          "DEP_1": 8882,
+          "SIMPLE": 3
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x121e0",
+        "total": 59174,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 53995,
+          "DEP_DEEP": 5177,
+          "SIMPLE": 2
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x121f0",
+        "total": 59174,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 2395,
+          "SIMPLE": 1
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x12204",
+        "total": 2396,
+        "trace": "pr_spmv_g12_pull_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 6673,
+          "DEP_1": 1418
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1c940",
+        "total": 8091,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "DEP_1": 7252,
+          "DEP_DEEP": 838,
+          "SIMPLE": 1
+        },
+        "dominant": "DEP_1",
+        "manual": "DEP_1",
+        "match": true,
+        "pc": "0x1c954",
+        "total": 8091,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 4800,
+          "DEP_1": 441
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1ca04",
+        "total": 5241,
+        "trace": "tc_g12_triangle_500k"
+      },
+      {
+        "distribution": {
+          "AFFINE": 13850,
+          "DEP_1": 662
+        },
+        "dominant": "AFFINE",
+        "manual": "AFFINE",
+        "match": true,
+        "pc": "0x1ca18",
+        "total": 14512,
+        "trace": "tc_g12_triangle_500k"
+      }
+    ],
+    "pc_total": 47,
+    "rows_by_trace": {
+      "atax_func_500k": 148770,
+      "bc_g12_brandes_500k": 108887,
+      "bfs_bustep_500k": 25340,
+      "bicg_func_500k": 192741,
+      "cc_g12_afforest_500k": 94131,
+      "load_chase_sum_500k": 179923,
+      "load_gather_sum_500k": 128514,
+      "load_seq_sum_500k": 1160,
+      "load_stride_sum_500k": 583,
+      "mvt_func_500k": 128509,
+      "pr_g10_precall_1m": 206153,
+      "pr_spmv_g12_pull_500k": 125536,
+      "tc_g12_hybrid_500k": 111965,
+      "tc_g12_triangle_500k": 102037
+    }
+  }
+}

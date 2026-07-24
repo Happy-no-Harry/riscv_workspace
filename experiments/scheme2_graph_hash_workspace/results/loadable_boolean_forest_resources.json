@@ -1,0 +1,98 @@
+{
+  "method": "loadable_boolean_forest mask/value leaf-rule table",
+  "multiclass_extension": "3-bit class_id replaces the HTML method's 1-bit vote",
+  "rows": [
+    {
+      "average_path_predicates": 2.25,
+      "banked_cycles": {
+        "128": 1,
+        "256": 1,
+        "32": 1,
+        "64": 1
+      },
+      "class_bits": 3,
+      "double_buffer_rule_kib_with_3bit_counter": 0.0126953125,
+      "double_buffer_rule_kib_without_counter": 0.009765625,
+      "entry_bits_with_3bit_counter": 13,
+      "entry_bits_without_counter": 10,
+      "feature_count": 3,
+      "fully_parallel_matcher_and_bits": 12,
+      "fully_parallel_matcher_xor_bits": 12,
+      "fully_parallel_reduction_or_2input_equiv": 8,
+      "fully_parallel_zero_compares": 4,
+      "max_path_predicates": 3,
+      "name": "scheme1_minimal_fingerprint",
+      "nodes": 7,
+      "per_tree": [
+        {
+          "nodes": 7,
+          "rules": 4
+        }
+      ],
+      "register_state_bits": 2560,
+      "rule_table_bits_with_3bit_counter": 52,
+      "rule_table_bits_without_counter": 40,
+      "rule_table_kib_with_3bit_counter": 0.00634765625,
+      "rule_table_kib_without_counter": 0.0048828125,
+      "rules": 4,
+      "seed_bits": 0,
+      "total_counted_bits_without_counter": 2600,
+      "total_counted_kib_double_buffer_with_3bit_counter": 0.3251953125,
+      "total_counted_kib_double_buffer_without_counter": 0.322265625,
+      "total_counted_kib_with_3bit_counter": 0.31884765625,
+      "total_counted_kib_without_counter": 0.3173828125,
+      "tree_count": 1,
+      "tree_id_bits": 0
+    },
+    {
+      "average_path_predicates": 10.778584392014519,
+      "banked_cycles": {
+        "128": 35,
+        "256": 18,
+        "32": 138,
+        "64": 69
+      },
+      "class_bits": 3,
+      "double_buffer_rule_kib_with_3bit_counter": 80.712890625,
+      "double_buffer_rule_kib_without_counter": 77.484375,
+      "entry_bits_with_3bit_counter": 75,
+      "entry_bits_without_counter": 72,
+      "feature_count": 33,
+      "fully_parallel_matcher_and_bits": 145464,
+      "fully_parallel_matcher_xor_bits": 145464,
+      "fully_parallel_reduction_or_2input_equiv": 141056,
+      "fully_parallel_zero_compares": 4408,
+      "max_path_predicates": 12,
+      "name": "scheme2_3tree_hash_rf",
+      "nodes": 8813,
+      "per_tree": [
+        {
+          "nodes": 2885,
+          "rules": 1443
+        },
+        {
+          "nodes": 2999,
+          "rules": 1500
+        },
+        {
+          "nodes": 2929,
+          "rules": 1465
+        }
+      ],
+      "register_state_bits": 8448,
+      "rule_table_bits_with_3bit_counter": 330600,
+      "rule_table_bits_without_counter": 317376,
+      "rule_table_kib_with_3bit_counter": 40.3564453125,
+      "rule_table_kib_without_counter": 38.7421875,
+      "rules": 4408,
+      "seed_bits": 256,
+      "total_counted_bits_without_counter": 326080,
+      "total_counted_kib_double_buffer_with_3bit_counter": 81.775390625,
+      "total_counted_kib_double_buffer_without_counter": 78.546875,
+      "total_counted_kib_with_3bit_counter": 41.4189453125,
+      "total_counted_kib_without_counter": 39.8046875,
+      "tree_count": 3,
+      "tree_id_bits": 2
+    }
+  ]
+}
