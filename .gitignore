@@ -22,6 +22,12 @@ experiments/scheme1_feature_fingerprint_workspace/generated/
 experiments/scheme2_graph_hash_workspace/results/graph_hash_datasets/
 experiments/scheme2_graph_hash_workspace/results/graph_hash_outs/
 experiments/scheme2_graph_hash_workspace/generated/
+experiments/scheme3_hybrid_workspace/results/collection_datasets/
+experiments/scheme3_hybrid_workspace/results/collection_outs/
+experiments/scheme3_hybrid_workspace/results/hybrid_datasets/
+experiments/scheme3_hybrid_workspace/results/hybrid_outs/
+experiments/scheme3_hybrid_workspace/results/smoke_rule_banked_datasets/
+experiments/scheme3_hybrid_workspace/results/smoke_rule_banked_outs/
 
 # Ad-hoc single-program runs from tools/trace_from_hot_pcs.py.
 runs/
